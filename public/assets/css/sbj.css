@@ -236,3 +236,33 @@
 
 /* Leave room for the theme's fixed mobile bar */
 @media (max-width: 991px) { .sbj > section:last-child, .sbj > div:last-child { padding-bottom: 90px; } }
+
+/* Landing page chrome (no site menu/footer) */
+.sbj-lpbar { background: var(--sbj-deep); border-bottom: 1px solid rgba(226,194,125,.25); position: sticky; top: 0; z-index: 50; }
+.sbj-lpbar__inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 10px; padding-bottom: 10px; }
+.sbj-lpbar__logo img { height: 44px; width: auto; }
+.sbj-lpbar__links { display: flex; align-items: center; gap: 18px; }
+.sbj-lpbar__phone { color: #f3e3c3 !important; text-decoration: none; font-weight: 700; font-size: .95rem; }
+.sbj-lpbar__site { min-height: 40px; padding: 0 16px; font-size: .88rem; }
+@media (max-width: 600px) { .sbj-lpbar__phone { display: none; } .sbj-lpbar__logo img { height: 34px; } .sbj-lpbar__site { font-size: .8rem; padding: 0 12px; } }
+
+.sbj-lp__formcol .sbj-form { box-shadow: 0 30px 70px rgba(0,0,0,.4); }
+.sbj-lp__formcol .sbj-form h3 { font-size: 1.7rem; }
+.sbj-lp__hero .sbj-ctas { margin-top: 18px; }
+.sbj-lp__book .sbj-lp__poster { max-width: 520px; justify-self: center; }
+.sbj-lp__book .sbj-lp__poster img { margin-bottom: 16px; box-shadow: 0 20px 50px rgba(61,11,15,.2); }
+
+.sbj-lpfoot { background: var(--sbj-deep); color: #d9c7ad; padding: 36px 0 28px; text-align: center; }
+.sbj-lpfoot img { height: 48px; width: auto; margin: 0 auto 14px; }
+.sbj-lpfoot p { margin: 0 0 10px; font-size: .92rem; }
+.sbj-lpfoot__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; }
+.sbj-lpfoot a { color: var(--sbj-gold-2) !important; font-weight: 700; text-decoration: none; }
+.sbj-lpfoot .sbj-small { color: #a8957f; }
+
+.sbj-sticky { display: none; }
+@media (max-width: 900px) {
+  .sbj-sticky { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: #fff; border-top: 1px solid var(--sbj-line); box-shadow: 0 -6px 20px rgba(0,0,0,.08); }
+  .sbj-sticky a { flex: 1; text-align: center; padding: 14px 4px; font-weight: 800; font-size: .9rem; color: var(--sbj-maroon) !important; text-decoration: none; }
+  .sbj-sticky a + a { border-left: 1px solid var(--sbj-line); }
+  .sbj-lp { padding-bottom: 54px; }
+}

@@ -1,15 +1,4 @@
-const Footer = dynamic(() => import("@/components/Footer/Footer"), {
-  loading: () => <Loader />,
-});
-const Header = dynamic(() => import("@/components/Header/Header"), {
-  loading: () => <Loader />,
-});
-
-import Loader from "@/components/Loader/Loader";
-import dynamic from "next/dynamic";
 import Script from "next/script";
-// import NextTopLoader from "nextjs-toploader";
-import Providers from "@/components/Nprogress";
 import { JsonLd, storeSchema } from "@/components/sbj/parts";
 import { SITE } from "@/data/site";
 
@@ -65,20 +54,7 @@ export default function RootLayout({ children }) {
           className="hfeed page-wrapper"
           style={{ overflow: "hidden" }}
         >
-          <Header />
-
-          <div id="site-main" className="site-main">
-            <div id="main-content" className="main-content">
-              <div id="primary" className="content-area">
-                <div id="content" className="site-content" role="main">
-                  {/* <NextTopLoader showSpinner={false} height={5} /> */}
-                  <Providers>{children}</Providers>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <Footer />
+          {children}
         </div>
 
         <JsonLd data={storeSchema()} />

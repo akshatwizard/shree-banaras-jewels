@@ -116,7 +116,23 @@ export default function WeddingLandingPage() {
 
   return (
     <div className="sbj sbj-lp">
-      {/* Hero */}
+      <header className="sbj-lpbar">
+        <div className="sbj-wrap sbj-lpbar__inner">
+          <a href="/" className="sbj-lpbar__logo" aria-label="Shree Banaras Jewels main website">
+            <img src="/media/logo.png" alt="Shree Banaras Jewels" width="400" height="79" />
+          </a>
+          <nav className="sbj-lpbar__links" aria-label="Contact">
+            <a href={SITE.telLink} className="sbj-lpbar__phone">
+              📞 {SITE.phoneDisplay}
+            </a>
+            <a href="/" className="sbj-btn sbj-btn--light sbj-lpbar__site">
+              Visit main website →
+            </a>
+          </nav>
+        </div>
+      </header>
+
+      {/* Hero with the booking form */}
       <section className="sbj-lp__hero">
         <div className="sbj-wrap sbj-lp__heroGrid">
           <div className="sbj-lp__heroText">
@@ -137,10 +153,7 @@ export default function WeddingLandingPage() {
               ))}
             </ul>
             <div className="sbj-ctas">
-              <a className="sbj-btn sbj-btn--gold" href="#book">
-                Book a showroom visit
-              </a>
-              <a className="sbj-btn sbj-btn--light" href={SITE.directionsUrl} target="_blank" rel="noopener">
+              <a className="sbj-btn sbj-btn--gold" href={SITE.directionsUrl} target="_blank" rel="noopener">
                 Get directions
               </a>
               <a className="sbj-btn sbj-btn--light" href={SITE.telLink}>
@@ -154,13 +167,8 @@ export default function WeddingLandingPage() {
               </a>
             </p>
           </div>
-          <div className="sbj-lp__poster">
-            <img
-              src="/media/sbj/poster-wedding-season.webp"
-              alt="Shree Banaras Jewels wedding poster with a gold temple necklace, jhumkas and bangles"
-              width="1122"
-              height="1184"
-            />
+          <div className="sbj-lp__formcol" id="book">
+            <VisitForm />
           </div>
         </div>
       </section>
@@ -253,14 +261,14 @@ export default function WeddingLandingPage() {
       </section>
 
       {/* Book */}
-      <section className="sbj-section sbj-lp__book" id="book">
+      <section className="sbj-section sbj-lp__book">
         <div className="sbj-wrap sbj-two sbj-two--center">
           <div className="sbj-prose">
             <p className="sbj-kicker">Plan your visit</p>
             <h2>Three steps to your wedding jewellery</h2>
             <ol className="sbj-steps">
               <li>
-                <strong>Tell us when you are coming.</strong> Use the form or message us on WhatsApp with your date
+                <strong>Tell us when you are coming.</strong> Use the form at the top of this page or message us on WhatsApp with your date
                 and what you are looking for.
               </li>
               <li>
@@ -280,7 +288,18 @@ export default function WeddingLandingPage() {
               before you visit.
             </p>
           </div>
-          <VisitForm />
+          <div className="sbj-lp__poster">
+            <img
+              src="/media/sbj/poster-wedding-season.webp"
+              alt="Shree Banaras Jewels wedding poster with a gold temple necklace, jhumkas and bangles"
+              loading="lazy"
+              width="1122"
+              height="1184"
+            />
+            <a className="sbj-btn sbj-btn--gold sbj-btn--block" href="#book">
+              Book your visit
+            </a>
+          </div>
         </div>
       </section>
 
@@ -288,6 +307,34 @@ export default function WeddingLandingPage() {
       <VisitStore title="Find us at Swastik City Centre, Sigra" message="Hello, I would like to visit for wedding jewellery." />
       <Faq items={FAQS} title="Wedding shopping questions" />
 
+      <footer className="sbj-lpfoot">
+        <div className="sbj-wrap sbj-lpfoot__inner">
+          <a href="/" aria-label="Shree Banaras Jewels main website">
+            <img src="/media/logo.png" alt="Shree Banaras Jewels" width="400" height="79" />
+          </a>
+          <p>
+            {SITE.legalName} · {SITE.address.full} · {SITE.hours}
+          </p>
+          <p className="sbj-lpfoot__links">
+            <a href="/">Main website</a>
+            <a href="/category/jewellery">All collections</a>
+            <a href="/category/gold">Gold</a>
+            <a href="/category/diamond">Diamond</a>
+            <a href={SITE.gmbUrl} target="_blank" rel="noopener">
+              Google reviews
+            </a>
+          </p>
+          <p className="sbj-small">© {new Date().getFullYear()} {SITE.legalName}</p>
+        </div>
+      </footer>
+
+      <nav className="sbj-sticky" aria-label="Quick contact">
+        <a href={SITE.telLink}>📞 Call</a>
+        <a href={whatsappLink("Hello, I would like to visit for wedding jewellery.")} target="_blank" rel="noopener">
+          💬 WhatsApp
+        </a>
+        <a href="#book">📅 Book visit</a>
+      </nav>
       <JsonLd data={offerSchema} />
     </div>
   );
