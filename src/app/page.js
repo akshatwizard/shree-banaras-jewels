@@ -1,60 +1,248 @@
-import dynamic from "next/dynamic";
-import React from "react";
-import Loader from "@/components/Loader/Loader";
+import { SITE, whatsappLink } from "@/data/site";
+import { CATEGORIES, categoryHref, subHref } from "@/data/catalog";
+import { REVIEWS } from "@/data/reviews";
+import { CtaButtons, Promises, Reviews, Faq, VisitStore } from "@/components/sbj/parts";
 
-const FifthComponent = dynamic(
-  () => import("@/components/FifthComponent/FifthComponent"),
-  {
-    loading: () => <Loader />,
-  }
-);
+export const metadata = {
+  title: { absolute: "Shree Banaras Jewels, Sigra, Varanasi | Gold & Diamond Jewellery Since 1965" },
+  description:
+    "Trusted Banaras jeweller since 1965 at Swastik City Centre, Sigra, Varanasi. Only 5% making charges on 22K & 18K gold and diamond jewellery. HUID gold, IGI diamonds, 100% old gold exchange.",
+  alternates: { canonical: "/" },
+};
 
-const ForthComponent = dynamic(
-  () => import("@/components/ForthComponent/ForthComponent"),
-  {
-    loading: () => <Loader />,
-  }
-);
+const CATEGORY_CARDS = [
+  { slug: "gold", line: "22K & 18K, HUID hallmarked", img: "/media/sbj/model-gold-coin-necklace.webp" },
+  { slug: "diamond", line: "IGI certified, 18K settings", img: "/media/sbj/sapphire-diamond-necklace.webp" },
+  { slug: "gemstone", line: "Kundan, polki, pearl & colour stones", img: "/media/sbj/model-green-kundan-necklace.webp" },
+  { slug: "silver", line: "Jewellery, utensils, coins & bars", img: "/media/sbj/showroom-silver-cabinet.webp" },
+  { slug: "platinum", line: "Couple bands, chains & men's", img: "/media/sbj/showroom-interior-wide.webp" },
+  { slug: "jewellery", line: "Browse every type of jewellery", img: "/media/sbj/showroom-bridal-wall.webp" },
+];
 
-const ThirdComponent = dynamic(
-  () => import("@/components/ThirdComponent/ThirdComponent"),
-  {
-    loading: () => <Loader />,
-  }
-);
-const Banner = dynamic(() => import("@/components/Banner/Banner"), {
-  loading: () => <Loader />,
-});
+const POPULAR = [
+  ["gold", "necklaces"],
+  ["jewellery", "necklace-set"],
+  ["gold", "bangles"],
+  ["diamond", "rings"],
+  ["gold", "earrings"],
+  ["gold", "chains"],
+  ["gold", "mangalsutras"],
+  ["silver", "coins-bars"],
+];
 
-const TopCategories = dynamic(
-  () => import("@/components/TopCategories/TopCategories"),
-  {
-    loading: () => <Loader />,
-  }
-);
-const SixthComponent = dynamic(
-  () => import("@/components/SixthComponent/SixthComponent"),
-  {
-    loading: () => <Loader />,
-  }
-);
-const SeventhComponent = dynamic(
-  () => import("@/components/SeventhComponent/SeventhComponent"),
-  {
-    loading: () => <Loader />,
-  }
-);
+const GALLERY = [
+  { src: "/media/sbj/model-maroon-pearl-pendant.webp", alt: "Model wearing a gold pendant on seed pearl strands with jhumkas" },
+  { src: "/media/sbj/pearl-pink-polki-pendant-set.webp", alt: "Pearl necklace with pink meenakari polki pendant and earrings" },
+  { src: "/media/sbj/model-ivory-polki-pendant.webp", alt: "Model in an ivory saree wearing a pearl and polki pendant set" },
+  { src: "/media/sbj/green-kundan-necklace-set.webp", alt: "Green kundan necklace with matching drop earrings" },
+  { src: "/media/sbj/gold-coin-necklace-jhumka-set.webp", alt: "Two-layer gold coin necklace with gold jhumkas" },
+  { src: "/media/sbj/pearl-strand-gold-pendant.webp", alt: "Large gold pendant on seed pearl strands with green beads" },
+];
 
-export default function page() {
+const HOME_FAQS = [
+  {
+    q: "What are your making charges?",
+    a: "Only 5% making charges on 22K and 18K gold jewellery and on diamond jewellery. GST is added as per government rules.",
+  },
+  {
+    q: "Where is your showroom?",
+    a: `${SITE.address.full}. ${SITE.hours}.`,
+  },
+  {
+    q: "How can I check today's gold rate?",
+    a: `Gold rates change every day. Call or WhatsApp us on ${SITE.phoneDisplay} for today's 22K and 18K rate.`,
+  },
+  {
+    q: "Do you exchange old gold?",
+    a: "Yes. We test your old gold on a gold testing machine in front of you and give 100% exchange value against new jewellery.",
+  },
+  {
+    q: "Is your gold hallmarked and are your diamonds certified?",
+    a: "Our 18K and 22K gold jewellery is HUID hallmarked and our diamond jewellery is IGI certified.",
+  },
+  {
+    q: "Do you deliver outside Varanasi?",
+    a: `Yes, we offer PAN India shipping. Call or WhatsApp ${SITE.phoneDisplay} to choose a piece.`,
+  },
+];
+
+export default function Home() {
+  const byslug = Object.fromEntries(CATEGORIES.map((c) => [c.slug, c]));
   return (
-    <>
-      <Banner />
-      <TopCategories />
-      <ThirdComponent />
-      <ForthComponent />
-      <FifthComponent />
-      <SixthComponent />
-      <SeventhComponent />
-    </>
+    <div className="sbj">
+      {/* Hero */}
+      <section className="sbj-cover">
+        <img
+          className="sbj-cover__bg"
+          src="/media/sbj/showroom-bridal-wall.webp"
+          alt="Necklace display wall under the Shree Banaras Jewels sign in the Sigra showroom"
+          width="1920"
+          height="1280"
+        />
+        <div className="sbj-cover__shade" />
+        <div className="sbj-wrap sbj-cover__text">
+          <p className="sbj-kicker sbj-kicker--light">Trusted Banaras Jeweller · Since {SITE.since}</p>
+          <h1>Gold, Diamond &amp; Silver Jewellery in Varanasi</h1>
+          <p className="sbj-cover__lead">
+            Only <strong>5% making charges</strong> on 22K &amp; 18K gold and diamond jewellery. Visit our showroom at
+            Swastik City Centre, Sigra.
+          </p>
+          <CtaButtons light />
+          <p className="sbj-cover__rating">
+            <a href={SITE.gmbUrl} target="_blank" rel="noopener">
+              ★ {SITE.googleRating} on Google · {SITE.googleReviewCount}+ reviews
+            </a>
+          </p>
+        </div>
+      </section>
+
+      <Promises dark />
+
+      {/* Categories */}
+      <section className="sbj-section">
+        <div className="sbj-wrap">
+          <div className="sbj-head">
+            <p className="sbj-kicker">Our collections</p>
+            <h2>Shop by category</h2>
+          </div>
+          <div className="sbj-cats">
+            {CATEGORY_CARDS.map((c) => {
+              const cat = byslug[c.slug];
+              return (
+                <a className="sbj-cat" href={categoryHref(cat)} key={c.slug}>
+                  <img src={c.img} alt="" loading="lazy" width="600" height="750" />
+                  <span className="sbj-cat__label">
+                    <strong>{cat.name}</strong>
+                    <span>{c.line}</span>
+                  </span>
+                </a>
+              );
+            })}
+          </div>
+          <ul className="sbj-chips sbj-chips--center">
+            {POPULAR.map(([c, s]) => {
+              const cat = byslug[c];
+              const sub = cat.subs.find((x) => x.slug === s);
+              return (
+                <li key={`${c}-${s}`}>
+                  <a href={subHref(cat, sub)}>{sub.h1}</a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+
+      {/* Wedding feature */}
+      <section className="sbj-section sbj-feature">
+        <div className="sbj-wrap sbj-feature__grid">
+          <a href="/wedding-jewellery-varanasi" className="sbj-feature__img">
+            <img
+              src="/media/sbj/poster-wedding-season.webp"
+              alt="Wedding season poster: Ready for your special day? Temple necklace, jhumkas and bangles"
+              loading="lazy"
+              width="1122"
+              height="1184"
+            />
+          </a>
+          <div className="sbj-feature__text">
+            <p className="sbj-kicker sbj-kicker--light">Wedding season is here</p>
+            <h2>Ready for your special day?</h2>
+            <p>
+              Bridal necklaces, jhumkas, bangles and complete sets in 22K gold, kundan, polki and diamonds, all with
+              only 5% making charges. Bring your outfit photo and let our team help you put the look together.
+            </p>
+            <ul className="sbj-ticks sbj-ticks--light">
+              <li>18K &amp; 22K HUID hallmarked gold</li>
+              <li>IGI certified diamond jewellery</li>
+              <li>100% exchange on old gold</li>
+            </ul>
+            <div className="sbj-ctas">
+              <a className="sbj-btn sbj-btn--gold" href="/wedding-jewellery-varanasi">
+                See the wedding offer
+              </a>
+              <a
+                className="sbj-btn sbj-btn--light"
+                href={whatsappLink("Hello, I would like to book a visit for wedding jewellery shopping.")}
+                target="_blank"
+                rel="noopener"
+              >
+                Book a visit on WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Story */}
+      <section className="sbj-section">
+        <div className="sbj-wrap sbj-two sbj-two--center">
+          <div className="sbj-prose">
+            <p className="sbj-kicker">Our story</p>
+            <h2>A Banaras jeweller since {SITE.since}</h2>
+            <p>
+              Since {SITE.since}, families in Varanasi have come to Shree Banaras Jewels for wedding sets, festival gold
+              and gifts that last. Today our showroom at Swastik City Centre on Rathyatra–Sigra Road
+              brings gold, diamond, kundan, polki, gemstone and silver jewellery together under one roof.
+            </p>
+            <p>
+              We keep things simple and honest: one low making charge of 5% on gold and diamond jewellery, hallmarked
+              gold, certified diamonds and purity testing in front of you. Our customers often say the team takes time
+              to show many options and never rushes them.
+            </p>
+            <a className="sbj-link" href="/about-us">
+              More about us →
+            </a>
+          </div>
+          <div className="sbj-duo">
+            <img src="/media/sbj/showroom-necklace-wall.webp" alt="Shree Banaras Jewels logo wall with necklaces" loading="lazy" width="700" height="1133" />
+            <img src="/media/sbj/showroom-cabinet-mixed.webp" alt="Glass cabinet of gold, silver and gemstone necklaces" loading="lazy" width="700" height="1038" />
+          </div>
+        </div>
+      </section>
+
+      {/* Gallery */}
+      <section className="sbj-section sbj-section--tint">
+        <div className="sbj-wrap">
+          <div className="sbj-head">
+            <p className="sbj-kicker">From our showroom</p>
+            <h2>Designs our customers love</h2>
+            <p>Every piece shown here can be seen in person. Ask for it by photo on WhatsApp.</p>
+          </div>
+          <div className="sbj-gallery">
+            {GALLERY.map((g) => (
+              <img key={g.src} src={g.src} alt={g.alt} loading="lazy" width="540" height="675" />
+            ))}
+          </div>
+          <p className="sbj-center">
+            <a className="sbj-link" href={SITE.social.instagram} target="_blank" rel="noopener">
+              See more on Instagram →
+            </a>
+          </p>
+        </div>
+      </section>
+
+      {/* Gold rate */}
+      <section className="sbj-band">
+        <div className="sbj-wrap sbj-band__inner">
+          <div>
+            <h2>Today&apos;s gold rate</h2>
+            <p>Gold and silver prices change every day. Message us for today&apos;s 22K, 18K and silver rates.</p>
+          </div>
+          <a
+            className="sbj-btn sbj-btn--gold"
+            href={whatsappLink("Hello, please share today's gold and silver rates.")}
+            target="_blank"
+            rel="noopener"
+          >
+            Ask on WhatsApp
+          </a>
+        </div>
+      </section>
+
+      <Reviews items={REVIEWS.slice(0, 6)} />
+      <Faq items={HOME_FAQS} />
+      <VisitStore />
+    </div>
   );
 }

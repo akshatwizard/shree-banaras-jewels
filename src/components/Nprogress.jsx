@@ -8,7 +8,7 @@ const Providers = ({ children }) => {
       {children}
       <ProgressBar
         height="4px"
-        color="#FF5739"
+        color="#b8893b"
         options={{ showSpinner: false }}
         shallowRouting
       />

@@ -1,0 +1,94 @@
+import { notFound } from "next/navigation";
+import { CATEGORIES, getCategory, subHref, categoryHref } from "@/data/catalog";
+import { reviewsFor } from "@/data/reviews";
+import { CtaButtons, Promises, Reviews, Faq, VisitStore, Breadcrumbs } from "@/components/sbj/parts";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return CATEGORIES.map((c) => ({ category: c.slug }));
+}
+
+export async function generateMetadata({ params }) {
+  const { category } = await params;
+  const cat = getCategory(category);
+  if (!cat) return {};
+  return {
+    title: cat.title,
+    description: cat.description,
+    alternates: { canonical: categoryHref(cat) },
+    openGraph: { title: cat.title, description: cat.description, images: [cat.image] },
+  };
+}
+
+export default async function CategoryPage({ params }) {
+  const { category } = await params;
+  const cat = getCategory(category);
+  if (!cat) notFound();
+
+  return (
+    <div className="sbj">
+      <Breadcrumbs
+        items={[
+          { label: "Home", href: "/" },
+          { label: cat.name, href: categoryHref(cat) },
+        ]}
+      />
+
+      <section className="sbj-hero sbj-hero--split">
+        <div className="sbj-wrap sbj-hero__grid">
+          <div className="sbj-hero__text">
+            <p className="sbj-kicker">{cat.kicker}</p>
+            <h1>{cat.h1}</h1>
+            {cat.intro.map((p) => (
+              <p key={p.slice(0, 20)}>{p}</p>
+            ))}
+            <CtaButtons message={`Hello, I would like to see your ${cat.name.toLowerCase()} collection.`} />
+          </div>
+          <div className="sbj-hero__img">
+            <img src={cat.image} alt={cat.imageAlt} width="1080" height="1350" />
+          </div>
+        </div>
+      </section>
+
+      <section className="sbj-section">
+        <div className="sbj-wrap">
+          <div className="sbj-head">
+            <p className="sbj-kicker">Explore</p>
+            <h2>{cat.name} by type</h2>
+          </div>
+          <div className="sbj-tiles">
+            {cat.subs.map((s) => (
+              <a className="sbj-tile" href={subHref(cat, s)} key={s.slug}>
+                <span className="sbj-tile__img">
+                  <img src={s.image} alt="" loading="lazy" width="400" height="500" />
+                </span>
+                <span className="sbj-tile__name">{s.h1}</span>
+                <span className="sbj-tile__more">View →</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <Promises />
+
+      <section className="sbj-section">
+        <div className="sbj-wrap sbj-narrow sbj-prose">
+          {cat.sections.map((s) => (
+            <div key={s.h}>
+              <h2>{s.h}</h2>
+              {s.p.map((p) => (
+                <p key={p.slice(0, 20)}>{p}</p>
+              ))}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <Reviews items={reviewsFor(cat.reviewTags, 3)} title={`Customers on our ${cat.name.toLowerCase()} jewellery`} />
+      <Faq items={cat.faqs} />
+      <VisitStore message={`Hello, I would like to visit to see ${cat.name.toLowerCase()} jewellery.`} />
+    </div>
+  );
+}

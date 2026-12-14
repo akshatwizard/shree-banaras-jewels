@@ -5,29 +5,33 @@ const Header = dynamic(() => import("@/components/Header/Header"), {
   loading: () => <Loader />,
 });
 
-const QuickView = dynamic(() => import("@/components/QuickView/QuickView"), {
-  loading: () => <Loader />,
-});
-const WishlistPopUp = dynamic(
-  () => import("@/components/WishlistPopUp/WishlistPopUp"),
-  {
-    loading: () => <Loader />,
-  }
-);
 import Loader from "@/components/Loader/Loader";
 import dynamic from "next/dynamic";
 import Script from "next/script";
 // import NextTopLoader from "nextjs-toploader";
 import Providers from "@/components/Nprogress";
+import { JsonLd, storeSchema } from "@/components/sbj/parts";
+import { SITE } from "@/data/site";
 
 export const metadata = {
-  title: "Shree Banaras Jewels, Varanasi, Uttar Pradesh, India",
-  description: "Shree Banaras Jewels, Varanasi, Uttar Pradesh, India",
+  metadataBase: new URL(SITE.url),
+  title: {
+    default: "Shree Banaras Jewels, Sigra, Varanasi | Gold & Diamond Jewellery",
+    template: "%s",
+  },
+  description:
+    "Trusted Banaras jeweller since 1965. Only 5% making charges on 22K & 18K gold and diamond jewellery at Swastik City Centre, Sigra, Varanasi.",
+  openGraph: {
+    type: "website",
+    siteName: SITE.name,
+    locale: "en_IN",
+    images: ["/media/sbj/og-shree-banaras-jewels.jpg"],
+  },
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en-IN">
       <head>
         <link rel="shortcut icon" href="/media/fav.png" type="image/x-icon" />
         <link rel="stylesheet" href="/libs/bootstrap/css/bootstrap.min.css" />
@@ -41,6 +45,7 @@ export default function RootLayout({ children }) {
         <link rel="stylesheet" href="/libs/mmenu/css/mmenu.min.css" />
         <link rel="stylesheet" href="/assets/css/app.css" />
         <link rel="stylesheet" href="/assets/css/responsive.css" />
+        <link rel="stylesheet" href="/assets/css/sbj.css" />
         <link
           href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap"
           rel="stylesheet"
@@ -76,8 +81,7 @@ export default function RootLayout({ children }) {
           <Footer />
         </div>
 
-        <WishlistPopUp />
-        <QuickView />
+        <JsonLd data={storeSchema()} />
 
         <div className="back-top button-show">
           <i className="arrow_carrot-up"></i>
