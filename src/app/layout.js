@@ -59,17 +59,6 @@ export default function RootLayout({ children }) {
 
         <JsonLd data={storeSchema()} />
 
-        <div className="back-top button-show">
-          <i className="arrow_carrot-up"></i>
-        </div>
-
-        <div className="page-preloader">
-          <div className="loader">
-            <div></div>
-            <div></div>
-          </div>
-        </div>
-
         <Script
           src="/libs/popper/js/popper.min.js"
           strategy="beforeInteractive"

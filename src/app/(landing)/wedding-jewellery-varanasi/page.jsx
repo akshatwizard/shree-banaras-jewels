@@ -1,6 +1,6 @@
 import { SITE, whatsappLink } from "@/data/site";
 import { reviewsFor } from "@/data/reviews";
-import { CtaButtons, Reviews, Faq, VisitStore, JsonLd } from "@/components/sbj/parts";
+import { Reviews, Faq, VisitStore, JsonLd } from "@/components/sbj/parts";
 import VisitForm from "@/components/sbj/VisitForm";
 
 const PATH = "/wedding-jewellery-varanasi";
@@ -132,45 +132,49 @@ export default function WeddingLandingPage() {
         </div>
       </header>
 
-      {/* Hero with the booking form */}
-      <section className="sbj-lp__hero">
-        <div className="sbj-wrap sbj-lp__heroGrid">
-          <div className="sbj-lp__heroText">
+      {/* Banner: headline + booking form over the wedding poster art */}
+      <section className="sbj-lpb" id="book">
+        <img
+          className="sbj-lpb__bg"
+          src="/media/sbj/banner-wedding-hero.webp"
+          alt="Gold temple necklace, jhumkas and bangles on maroon velvet from the Shree Banaras Jewels wedding collection"
+          width="2100"
+          height="1184"
+        />
+        <div className="sbj-lpb__shade" />
+        <div className="sbj-wrap sbj-lpb__grid">
+          <div className="sbj-lpb__text">
             <p className="sbj-kicker sbj-kicker--light">Wedding season is here</p>
             <h1>
               Ready for your <em>Special Day?</em>
             </h1>
             <p className="sbj-lp__sub">
-              Timeless wedding jewellery at our showroom in Sigra, Varanasi. Trusted Banaras jeweller since{" "}
-              {SITE.since}.
+              Book a visit to our Sigra showroom and see bridal gold, kundan, polki and diamond sets with only{" "}
+              <strong>5% making charges</strong>.
             </p>
-            <ul className="sbj-badges">
-              {BADGES.map((b) => (
-                <li key={b.small}>
-                  <strong>{b.big}</strong>
-                  <span>{b.small}</span>
-                </li>
-              ))}
-            </ul>
-            <div className="sbj-ctas">
-              <a className="sbj-btn sbj-btn--gold" href={SITE.directionsUrl} target="_blank" rel="noopener">
-                Get directions
-              </a>
-              <a className="sbj-btn sbj-btn--light" href={SITE.telLink}>
-                Call {SITE.phoneDisplay}
-              </a>
-            </div>
             <p className="sbj-lp__where">
-              📍 {SITE.address.line1}, Rathyatra–Sigra Road · Open daily 11 AM – 8 PM ·{" "}
+              📍 {SITE.address.line1}, Rathyatra–Sigra Road ·{" "}
               <a href={SITE.gmbUrl} target="_blank" rel="noopener">
-                ★ {SITE.googleRating} on Google
+                ★ {SITE.googleRating} on Google ({SITE.googleReviewCount}+ reviews)
               </a>
             </p>
           </div>
-          <div className="sbj-lp__formcol" id="book">
-            <VisitForm />
+          <div className="sbj-lpb__form">
+            <VisitForm banner />
           </div>
         </div>
+      </section>
+
+      {/* Promise strip from the poster */}
+      <section className="sbj-lpstrip" aria-label="Our promises">
+        <ul className="sbj-wrap sbj-badges sbj-badges--strip">
+          {BADGES.map((b) => (
+            <li key={b.small}>
+              <strong>{b.big}</strong>
+              <span>{b.small}</span>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* Offer */}
@@ -201,7 +205,19 @@ export default function WeddingLandingPage() {
                 making charge as a percentage when you shop.
               </p>
             </div>
-            <CtaButtons compact message="Hello, I would like to know more about the 5% making charge on wedding jewellery." />
+            <div className="sbj-ctas">
+              <a className="sbj-btn sbj-btn--gold" href="#book">
+                Book your visit
+              </a>
+              <a
+                className="sbj-btn sbj-btn--outline"
+                href={whatsappLink("Hello, I would like to know more about the 5% making charge on wedding jewellery.")}
+                target="_blank"
+                rel="noopener"
+              >
+                Ask on WhatsApp
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -260,46 +276,35 @@ export default function WeddingLandingPage() {
         </div>
       </section>
 
-      {/* Book */}
-      <section className="sbj-section sbj-lp__book">
-        <div className="sbj-wrap sbj-two sbj-two--center">
-          <div className="sbj-prose">
+      {/* How the visit works */}
+      <section className="sbj-section sbj-lp__steps">
+        <div className="sbj-wrap">
+          <div className="sbj-head">
             <p className="sbj-kicker">Plan your visit</p>
             <h2>Three steps to your wedding jewellery</h2>
-            <ol className="sbj-steps">
-              <li>
-                <strong>Tell us when you are coming.</strong> Use the form at the top of this page or message us on WhatsApp with your date
-                and what you are looking for.
-              </li>
-              <li>
-                <strong>Bring your outfit photo and old gold.</strong> We help you match designs and test your old
-                gold for exchange.
-              </li>
-              <li>
-                <strong>Try, compare and decide.</strong> Take your time. Ask for an itemised quote to take home if
-                you want to think it over.
-              </li>
-            </ol>
-            <p>
-              Or simply{" "}
-              <a className="sbj-link" href={whatsappLink("Hello, I am planning wedding jewellery shopping. Please share some designs.")} target="_blank" rel="noopener">
-                ask for designs on WhatsApp
-              </a>{" "}
-              before you visit.
-            </p>
           </div>
-          <div className="sbj-lp__poster">
-            <img
-              src="/media/sbj/poster-wedding-season.webp"
-              alt="Shree Banaras Jewels wedding poster with a gold temple necklace, jhumkas and bangles"
-              loading="lazy"
-              width="1122"
-              height="1184"
-            />
-            <a className="sbj-btn sbj-btn--gold sbj-btn--block" href="#book">
+          <ol className="sbj-stepcards">
+            <li>
+              <span>1</span>
+              <h3>Book a time</h3>
+              <p>Use the form at the top of this page, or simply walk in any day between 11 AM and 8 PM.</p>
+            </li>
+            <li>
+              <span>2</span>
+              <h3>Bring your outfit photo and old gold</h3>
+              <p>We match designs to your lehenga or saree and test your old gold for exchange in front of you.</p>
+            </li>
+            <li>
+              <span>3</span>
+              <h3>Try, compare and decide</h3>
+              <p>Take your time. Ask for an itemised quote to take home if you want to think it over.</p>
+            </li>
+          </ol>
+          <p className="sbj-center">
+            <a className="sbj-btn sbj-btn--gold" href="#book">
               Book your visit
             </a>
-          </div>
+          </p>
         </div>
       </section>
 

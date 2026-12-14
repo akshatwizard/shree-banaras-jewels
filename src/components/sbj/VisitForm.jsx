@@ -13,7 +13,7 @@ const LOOKING_FOR = [
 ];
 
 // No backend: the form builds a WhatsApp message and opens it.
-export default function VisitForm() {
+export default function VisitForm({ banner = false }) {
   const [name, setName] = useState("");
   const [date, setDate] = useState("");
   const [time, setTime] = useState("Evening (5–8 PM)");
@@ -36,9 +36,9 @@ export default function VisitForm() {
   }
 
   return (
-    <form className="sbj-form" onSubmit={submit}>
-      <h3>Book your showroom visit</h3>
-      <p className="sbj-small">We reply on WhatsApp. Walk-ins are welcome too, every day 11 AM – 8 PM.</p>
+    <form className={`sbj-form${banner ? " sbj-form--banner" : ""}`} onSubmit={submit}>
+      <h2 className="sbj-form__title">Book your showroom visit</h2>
+      <p className="sbj-small">We confirm on WhatsApp. Walk-ins welcome every day, 11 AM – 8 PM.</p>
       <label>
         Your name
         <input value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Priya" autoComplete="name" />
@@ -58,7 +58,7 @@ export default function VisitForm() {
         </label>
       </div>
       <fieldset>
-        <legend>I am looking for</legend>
+        <legend>I am looking for (tap all that apply)</legend>
         <div className="sbj-form__chips">
           {LOOKING_FOR.map((it) => (
             <button
@@ -76,8 +76,11 @@ export default function VisitForm() {
       <button type="submit" className="sbj-btn sbj-btn--gold sbj-btn--block">
         Send on WhatsApp
       </button>
-      <p className="sbj-small sbj-center">
-        Prefer to talk? Call <a href={SITE.telLink}>{SITE.phoneDisplay}</a>
+      <p className="sbj-small sbj-center sbj-form__alt">
+        Prefer to talk? Call <a href={SITE.telLink}>{SITE.phoneDisplay}</a> ·{" "}
+        <a href={SITE.directionsUrl} target="_blank" rel="noopener">
+          Get directions
+        </a>
       </p>
     </form>
   );

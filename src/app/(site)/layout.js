@@ -20,6 +20,15 @@ export default function SiteLayout({ children }) {
         </div>
       </div>
       <Footer />
+      <div className="back-top button-show">
+        <i className="arrow_carrot-up"></i>
+      </div>
+      <div className="page-preloader">
+        <div className="loader">
+          <div></div>
+          <div></div>
+        </div>
+      </div>
     </>
   );
 }
