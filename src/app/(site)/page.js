@@ -235,26 +235,53 @@ export default function Home() {
   );
 }
 
-// Home banner. Phones get a portrait photo on top with the text on a solid panel
-// below it; larger screens get the showroom photo behind the text.
+// Home banner. Phones and tablets get a portrait photo on top with the text on a
+// maroon panel below it; desktops get the text on the left and a photo collage on
+// the right. <picture> sources keep each device from downloading the other's images.
+const BLANK = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+const COLLAGE = [
+  { src: "/media/sbj/model-maroon-pearl-pendant.webp", w: 1080, h: 1350, cls: "a", alt: "Model in a maroon saree wearing a gold pendant on pearl strands" },
+  { src: "/media/sbj/sapphire-diamond-necklace.webp", w: 1400, h: 2100, cls: "b", alt: "Diamond and blue sapphire necklace on display", pos: "center 60%" },
+  { src: "/media/sbj/showroom-bridal-wall.webp", w: 1920, h: 1280, cls: "c", alt: "Necklace wall under the Shree Banaras Jewels sign in the Sigra showroom" },
+  { src: "/media/sbj/model-green-kundan-necklace.webp", w: 1080, h: 1350, cls: "d", alt: "Model wearing a green kundan necklace with gold bangles" },
+];
+
+function DesktopPic({ src, w, h, alt, sizes, className, pos, priority }) {
+  const {
+    props: { srcSet },
+  } = getImageProps({ src, width: w, height: h, alt, sizes, quality: 70 });
+  return (
+    <picture>
+      <source media="(min-width: 1024px)" srcSet={srcSet} sizes={sizes} />
+      <img
+        src={BLANK}
+        alt={alt}
+        width={w}
+        height={h}
+        className={className}
+        style={pos ? { objectPosition: pos } : undefined}
+        fetchPriority={priority ? "high" : undefined}
+        decoding="async"
+      />
+    </picture>
+  );
+}
+
 function Hero() {
-  const common = { alt: "", quality: 70, priority: true };
   const {
     props: { srcSet: mobileSet },
-  } = getImageProps({ ...common, src: "/media/sbj/model-maroon-pearl-pendant.webp", width: 1080, height: 1350, sizes: "100vw" });
-  const {
-    props: { srcSet: deskSet, ...img },
-  } = getImageProps({ ...common, src: "/media/sbj/showroom-bridal-wall.webp", width: 1920, height: 1280, sizes: "100vw" });
+  } = getImageProps({ src: "/media/sbj/model-maroon-pearl-pendant.webp", width: 1080, height: 1350, sizes: "100vw", alt: "", quality: 70 });
 
   return (
     <section className="sbj-hero2" aria-labelledby="hero-title">
       <div className="sbj-hero2__media">
         <picture>
-          <source media="(max-width: 767px)" srcSet={mobileSet} sizes="100vw" />
-          <source media="(min-width: 768px)" srcSet={deskSet} sizes="100vw" />
+          <source media="(max-width: 1023px)" srcSet={mobileSet} sizes="100vw" />
           <img
-            {...img}
-            alt="Shree Banaras Jewels – gold and pearl jewellery and the Sigra showroom"
+            src={BLANK}
+            alt="Model in a maroon saree wearing a gold pendant on pearl strands"
+            width="1080"
+            height="1350"
             className="sbj-hero2__img"
             fetchPriority="high"
           />
@@ -262,42 +289,56 @@ function Hero() {
         <div className="sbj-hero2__shade" />
       </div>
 
-      <div className="sbj-wrap sbj-hero2__body">
-        <p className="sbj-hero2__kicker">Since {SITE.since} · Sigra, Varanasi</p>
-        <h1 id="hero-title">
-          Gold, Diamond &amp; Silver Jewellery <span>in Varanasi</span>
-        </h1>
+      <div className="sbj-wrap sbj-hero2__grid">
+        <div className="sbj-hero2__body">
+          <p className="sbj-hero2__kicker">Since {SITE.since} · Sigra, Varanasi</p>
+          <h1 id="hero-title">
+            Gold, Diamond &amp; Silver Jewellery <span>in Varanasi</span>
+          </h1>
 
-        <div className="sbj-hero2__offer">
-          <span className="sbj-hero2__pct">5%</span>
-          <span>
-            <strong>making charges only</strong>
-            on 22K &amp; 18K gold and diamond jewellery
-          </span>
-        </div>
+          <div className="sbj-hero2__offer">
+            <span className="sbj-hero2__pct">5%</span>
+            <span>
+              <strong>making charges only</strong>
+              on 22K &amp; 18K gold and diamond jewellery
+            </span>
+          </div>
 
-        <div className="sbj-hero2__ctas">
-          <a className="sbj-btn sbj-btn--gold sbj-hero2__main" href={SITE.directionsUrl} target="_blank" rel="noopener">
-            <Icon name="pin" /> Visit the showroom
-          </a>
-          <a className="sbj-btn sbj-btn--light" href={SITE.telLink} aria-label={`Call ${SITE.phoneDisplay}`}>
-            <Icon name="phone" /> <span className="sbj-hero2__short">Call</span>
-            <span className="sbj-hero2__long">{SITE.phoneDisplay}</span>
-          </a>
-          <a className="sbj-btn sbj-btn--light" href={whatsappLink()} target="_blank" rel="noopener">
-            <Icon name="whatsapp" /> WhatsApp
-          </a>
-        </div>
-
-        <ul className="sbj-hero2__trust">
-          <li>
-            <a href={SITE.gmbUrl} target="_blank" rel="noopener">
-              <span className="sbj-hero2__stars" aria-hidden="true">★★★★★</span> {SITE.googleRating} · {SITE.googleReviewCount}+ Google reviews
+          <div className="sbj-hero2__ctas">
+            <a className="sbj-btn sbj-btn--gold sbj-hero2__main" href={SITE.directionsUrl} target="_blank" rel="noopener">
+              <Icon name="pin" /> Visit the showroom
             </a>
-          </li>
-          <li>HUID hallmarked gold</li>
-          <li>IGI certified diamonds</li>
-        </ul>
+            <a className="sbj-btn sbj-btn--light" href={SITE.telLink} aria-label={`Call ${SITE.phoneDisplay}`}>
+              <Icon name="phone" /> <span className="sbj-hero2__short">Call</span>
+              <span className="sbj-hero2__long">{SITE.phoneDisplay}</span>
+            </a>
+            <a className="sbj-btn sbj-btn--light" href={whatsappLink()} target="_blank" rel="noopener">
+              <Icon name="whatsapp" /> WhatsApp
+            </a>
+          </div>
+
+          <ul className="sbj-hero2__trust">
+            <li>
+              <a href={SITE.gmbUrl} target="_blank" rel="noopener">
+                <span className="sbj-hero2__stars" aria-hidden="true">★★★★★</span> {SITE.googleRating} · {SITE.googleReviewCount}+ Google reviews
+              </a>
+            </li>
+            <li>HUID hallmarked gold</li>
+            <li>IGI certified diamonds</li>
+          </ul>
+        </div>
+
+        <div className="sbj-hero2__collage">
+          {COLLAGE.map((c, i) => (
+            <figure className={`sbj-hero2__tile sbj-hero2__tile--${c.cls}`} key={c.cls}>
+              <DesktopPic {...c} sizes="(min-width: 1240px) 320px, 26vw" priority={i === 0} />
+            </figure>
+          ))}
+          <div className="sbj-hero2__seal">
+            <span>Since</span>
+            <strong>{SITE.since}</strong>
+          </div>
+        </div>
       </div>
     </section>
   );
