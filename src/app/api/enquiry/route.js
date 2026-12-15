@@ -59,7 +59,7 @@ export async function POST(req) {
   if (!emailConfigured()) {
     console.error("RESEND_API_KEY is not set; form not emailed", sub.type, sub.page);
     return NextResponse.json(
-      { ok: false, error: "Our form is temporarily unavailable. Please call or WhatsApp us on 088088 88870." },
+      { ok: false, error: "Our form is temporarily unavailable. Please call or WhatsApp us on 95558 27293." },
       { status: 503 },
     );
   }
@@ -70,7 +70,7 @@ export async function POST(req) {
   } catch (e) {
     console.error("form email failed:", e.message);
     return NextResponse.json(
-      { ok: false, error: "Sorry, we could not send your form. Please call or WhatsApp us on 088088 88870." },
+      { ok: false, error: "Sorry, we could not send your form. Please call or WhatsApp us on 95558 27293." },
       { status: 502 },
     );
   }

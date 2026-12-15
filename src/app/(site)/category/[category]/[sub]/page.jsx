@@ -87,7 +87,7 @@ export default async function SubCategoryPage({ params }) {
             )}
             <p className="sbj-small">
               Designs change often. Call or WhatsApp {""}
-              <a href="tel:+918808888870">088088 88870</a> to check before you visit.
+              <a href="tel:+919555827293">95558 27293</a> to check before you visit.
             </p>
           </div>
           <div className="sbj-prose">

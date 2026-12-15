@@ -1,8 +1,8 @@
 // Store facts used across the site. Sources: owner's banners/posters and the
 // Google Business Profile (checked 14 Dec 2026). Change them here only.
 
-const PHONE_DISPLAY = "088088 88870";
-const PHONE_E164 = "+918808888870";
+const PHONE_DISPLAY = "95558 27293";
+const PHONE_E164 = "+919555827293";
 
 export const SITE = {
   name: "Shree Banaras Jewels",
@@ -14,7 +14,7 @@ export const SITE = {
   phoneDisplay: PHONE_DISPLAY,
   phoneE164: PHONE_E164,
   telLink: `tel:${PHONE_E164}`,
-  whatsappNumber: "918808888870",
+  whatsappNumber: "919555827293",
   email: "digitalsbjbanaras@gmail.com",
 
   address: {

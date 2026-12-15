@@ -31,7 +31,7 @@ export const platinum = {
   faqs: [
     { q: "Does platinum turn yellow?", a: "No. Platinum is naturally white and does not need plating." },
     { q: "Is platinum heavier than gold?", a: "Yes, platinum is denser than gold, so a platinum piece feels heavier than the same piece in gold." },
-    { q: "Can I check your platinum range before visiting?", a: "Yes. Call or WhatsApp us on 088088 88870 and our team will share what is available." },
+    { q: "Can I check your platinum range before visiting?", a: "Yes. Call or WhatsApp us on 95558 27293 and our team will share what is available." },
   ],
   subs: [
     {
@@ -83,7 +83,7 @@ export const platinum = {
       },
       faqs: [
         { q: "Is platinum good for sensitive ears?", a: "Platinum is a high-purity metal that many people with sensitive skin wear comfortably." },
-        { q: "Can I check designs on WhatsApp?", a: "Yes, message us on 088088 88870." },
+        { q: "Can I check designs on WhatsApp?", a: "Yes, message us on 95558 27293." },
       ],
     },
     {
@@ -143,7 +143,7 @@ export const platinum = {
       name: "Mens",
       title: "Men's Platinum Jewellery in Varanasi | Rings, Chains",
       description:
-        "Men's platinum jewellery in Varanasi: rings, chains and bracelets at Shree Banaras Jewels, Sigra. Call or WhatsApp 088088 88870 to check designs.",
+        "Men's platinum jewellery in Varanasi: rings, chains and bracelets at Shree Banaras Jewels, Sigra. Call or WhatsApp 95558 27293 to check designs.",
       h1: "Men's Platinum Jewellery",
       image: "/media/sbj/showroom-interior-wide.webp",
       imageAlt: "Inside the Shree Banaras Jewels showroom",
@@ -204,7 +204,7 @@ export const silver = {
       name: "Coins & Bars",
       title: "Silver Coins & Bars in Varanasi | 20g to 1kg",
       description:
-        "Silver coins and bars in Varanasi from 20g to 1000g at Shree Banaras Jewels, Sigra. For Dhanteras, Diwali, gifting and saving. Call 088088 88870.",
+        "Silver coins and bars in Varanasi from 20g to 1000g at Shree Banaras Jewels, Sigra. For Dhanteras, Diwali, gifting and saving. Call 95558 27293.",
       h1: "Silver Coins & Bars",
       image: "/media/sbj/showroom-silver-cabinet.webp",
       imageAlt: "Silver section of the Shree Banaras Jewels showroom",
@@ -228,7 +228,7 @@ export const silver = {
         ],
       },
       faqs: [
-        { q: "What is the price of a silver coin today?", a: "Prices follow the day's silver rate. Call or WhatsApp 088088 88870 for today's rate." },
+        { q: "What is the price of a silver coin today?", a: "Prices follow the day's silver rate. Call or WhatsApp 95558 27293 for today's rate." },
         { q: "Which weights do you stock?", a: `${COIN_WEIGHTS.join(", ")}. Call to confirm current stock before visiting.` },
       ],
     },

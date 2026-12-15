@@ -34,7 +34,7 @@ const jewellery = {
   ],
   faqs: [
     { q: "Where is Shree Banaras Jewels?", a: "Swastik City Centre, Rathyatra–Sigra Road, Varanasi. We are open every day from 11 AM to 8 PM." },
-    { q: "Do you ship outside Varanasi?", a: "Yes, we offer PAN India shipping. Call or WhatsApp us on 088088 88870 to choose a piece." },
+    { q: "Do you ship outside Varanasi?", a: "Yes, we offer PAN India shipping. Call or WhatsApp us on 95558 27293 to choose a piece." },
     { q: "How long have you been in business?", a: "Shree Banaras Jewels has been a jeweller in Banaras since 1965." },
   ],
   subs: [

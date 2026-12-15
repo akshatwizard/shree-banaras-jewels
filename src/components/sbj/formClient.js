@@ -44,7 +44,7 @@ export function useFormSender(type) {
       setError(out.error || (out.errors ? "Please check the highlighted fields." : "Something went wrong."));
       setStatus("error");
     } catch {
-      setError("No connection. Please call or WhatsApp us on 088088 88870.");
+      setError("No connection. Please call or WhatsApp us on 95558 27293.");
       setStatus("error");
     }
     return false;
