@@ -1,4 +1,6 @@
+import { getImageProps } from "next/image";
 import Pic from "@/components/sbj/Pic";
+import Icon from "@/components/sbj/Icon";
 import { SITE, whatsappLink } from "@/data/site";
 import { CATEGORIES, categoryHref, subHref } from "@/data/catalog";
 import { REVIEWS } from "@/data/reviews";
@@ -80,30 +82,7 @@ export default function Home() {
         image="/media/sbj/showroom-bridal-wall.webp"
       />
       {/* Hero */}
-      <section className="sbj-cover">
-        <Pic
-          className="sbj-cover__bg"
-          src="/media/sbj/showroom-bridal-wall.webp"
-          alt="Necklace display wall under the Shree Banaras Jewels sign in the Sigra showroom"
-          width="1920"
-          height="1280"
-        sizes="100vw" quality={65} priority />
-        <div className="sbj-cover__shade" />
-        <div className="sbj-wrap sbj-cover__text">
-          <p className="sbj-kicker sbj-kicker--light">Trusted Banaras Jeweller · Since {SITE.since}</p>
-          <h1>Gold, Diamond &amp; Silver Jewellery in Varanasi</h1>
-          <p className="sbj-cover__lead">
-            Only <strong>5% making charges</strong> on 22K &amp; 18K gold and diamond jewellery. Visit our showroom at
-            Swastik City Centre, Sigra.
-          </p>
-          <CtaButtons light />
-          <p className="sbj-cover__rating">
-            <a href={SITE.gmbUrl} target="_blank" rel="noopener">
-              ★ {SITE.googleRating} on Google · {SITE.googleReviewCount}+ reviews
-            </a>
-          </p>
-        </div>
-      </section>
+      <Hero />
 
       <Promises dark />
 
@@ -253,5 +232,73 @@ export default function Home() {
       <Faq items={HOME_FAQS} />
       <VisitStore />
     </div>
+  );
+}
+
+// Home banner. Phones get a portrait photo on top with the text on a solid panel
+// below it; larger screens get the showroom photo behind the text.
+function Hero() {
+  const common = { alt: "", quality: 70, priority: true };
+  const {
+    props: { srcSet: mobileSet },
+  } = getImageProps({ ...common, src: "/media/sbj/model-maroon-pearl-pendant.webp", width: 1080, height: 1350, sizes: "100vw" });
+  const {
+    props: { srcSet: deskSet, ...img },
+  } = getImageProps({ ...common, src: "/media/sbj/showroom-bridal-wall.webp", width: 1920, height: 1280, sizes: "100vw" });
+
+  return (
+    <section className="sbj-hero2" aria-labelledby="hero-title">
+      <div className="sbj-hero2__media">
+        <picture>
+          <source media="(max-width: 767px)" srcSet={mobileSet} sizes="100vw" />
+          <source media="(min-width: 768px)" srcSet={deskSet} sizes="100vw" />
+          <img
+            {...img}
+            alt="Shree Banaras Jewels – gold and pearl jewellery and the Sigra showroom"
+            className="sbj-hero2__img"
+            fetchPriority="high"
+          />
+        </picture>
+        <div className="sbj-hero2__shade" />
+      </div>
+
+      <div className="sbj-wrap sbj-hero2__body">
+        <p className="sbj-hero2__kicker">Since {SITE.since} · Sigra, Varanasi</p>
+        <h1 id="hero-title">
+          Gold, Diamond &amp; Silver Jewellery <span>in Varanasi</span>
+        </h1>
+
+        <div className="sbj-hero2__offer">
+          <span className="sbj-hero2__pct">5%</span>
+          <span>
+            <strong>making charges only</strong>
+            on 22K &amp; 18K gold and diamond jewellery
+          </span>
+        </div>
+
+        <div className="sbj-hero2__ctas">
+          <a className="sbj-btn sbj-btn--gold sbj-hero2__main" href={SITE.directionsUrl} target="_blank" rel="noopener">
+            <Icon name="pin" /> Visit the showroom
+          </a>
+          <a className="sbj-btn sbj-btn--light" href={SITE.telLink} aria-label={`Call ${SITE.phoneDisplay}`}>
+            <Icon name="phone" /> <span className="sbj-hero2__short">Call</span>
+            <span className="sbj-hero2__long">{SITE.phoneDisplay}</span>
+          </a>
+          <a className="sbj-btn sbj-btn--light" href={whatsappLink()} target="_blank" rel="noopener">
+            <Icon name="whatsapp" /> WhatsApp
+          </a>
+        </div>
+
+        <ul className="sbj-hero2__trust">
+          <li>
+            <a href={SITE.gmbUrl} target="_blank" rel="noopener">
+              <span className="sbj-hero2__stars" aria-hidden="true">★★★★★</span> {SITE.googleRating} · {SITE.googleReviewCount}+ Google reviews
+            </a>
+          </li>
+          <li>HUID hallmarked gold</li>
+          <li>IGI certified diamonds</li>
+        </ul>
+      </div>
+    </section>
   );
 }

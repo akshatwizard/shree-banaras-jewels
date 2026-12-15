@@ -138,6 +138,49 @@ address { font-style: normal; }
 .sbj-drawer__foot { margin-top: auto; padding: 18px; display: flex; flex-direction: column; gap: 10px; background: var(--sbj-cream); }
 .sbj-drawer__foot a { color: var(--sbj-maroon); font-weight: 700; text-decoration: none; }
 
+/* Home banner (v2) */
+.sbj-hero2 { position: relative; background: var(--sbj-deep); color: #fff; overflow: hidden; min-height: 640px; display: flex; align-items: center; }
+.sbj-hero2__media { position: absolute; inset: 0; }
+.sbj-hero2__media picture { display: block; height: 100%; }
+.sbj-hero2__img { width: 100%; height: 100% !important; object-fit: cover; object-position: center 40%; display: block; }
+.sbj-hero2__shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(40,6,9,.95) 0%, rgba(40,6,9,.88) 45%, rgba(40,6,9,.45) 72%, rgba(40,6,9,.12) 100%); }
+.sbj-hero2__body { position: relative; padding-top: 72px; padding-bottom: 72px; }
+.sbj-hero2__body > * { max-width: 600px; }
+.sbj-hero2__kicker { font-family: var(--sbj-sans); text-transform: uppercase; letter-spacing: .18em; font-size: .78rem; font-weight: 700; color: var(--sbj-gold-2); margin: 0 0 14px; display: flex; align-items: center; gap: 10px; }
+.sbj-hero2__kicker::before { content: ""; width: 28px; height: 1px; background: var(--sbj-gold-2); }
+.sbj .sbj-hero2 h1 { color: #fff; font-size: clamp(2.3rem, 4.4vw, 3.7rem); line-height: 1.08; margin: 0 0 22px; text-wrap: balance; }
+.sbj-hero2 h1 span { color: var(--sbj-gold-2); }
+.sbj-hero2__offer { display: inline-flex; align-items: center; gap: 14px; padding: 12px 18px 12px 14px; border: 1px solid rgba(226,194,125,.55); border-radius: 14px; background: rgba(255,255,255,.06); backdrop-filter: blur(4px); color: #f1e4cf; font-size: .95rem; line-height: 1.35; }
+.sbj-hero2__offer strong { display: block; color: #fff; font-size: 1.02rem; }
+.sbj-hero2__pct { font-family: var(--sbj-serif); font-weight: 700; font-size: 2.6rem; line-height: 1; color: var(--sbj-gold-2); }
+.sbj-hero2__ctas { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 22px; }
+.sbj-hero2__ctas .sbj-btn { gap: 8px; }
+.sbj-hero2__short { display: none; }
+.sbj-hero2__trust { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: .88rem; color: #e9dcc8; }
+.sbj-hero2__trust li { display: flex; align-items: center; gap: 6px; }
+.sbj-hero2__trust li + li::before { content: "✓"; color: var(--sbj-gold-2); font-weight: 700; }
+.sbj-hero2__trust a { color: #fff; text-decoration: none; font-weight: 700; }
+.sbj-hero2__stars { color: #f5c04a; letter-spacing: 1px; }
+
+@media (max-width: 767px) {
+  .sbj-hero2 { display: block; min-height: 0; }
+  .sbj-hero2__media { position: relative; inset: auto; height: min(96vw, 420px); overflow: hidden; }
+  .sbj-hero2__img { object-position: center 6%; }
+  .sbj-hero2__shade { background: linear-gradient(180deg, rgba(40,6,9,.25) 0%, rgba(40,6,9,0) 22%, rgba(40,6,9,0) 50%, rgba(40,6,9,.75) 78%, var(--sbj-deep) 100%); }
+  .sbj-hero2__body { margin-top: -84px; padding-top: 0; padding-bottom: 30px; }
+  .sbj-hero2__kicker { font-size: .7rem; letter-spacing: .16em; margin-bottom: 10px; }
+  .sbj-hero2__kicker::before { width: 20px; }
+  .sbj .sbj-hero2 h1 { font-size: clamp(1.95rem, 8.4vw, 2.4rem); margin-bottom: 18px; }
+  .sbj-hero2__offer { display: flex; width: 100%; padding: 12px 14px; gap: 12px; font-size: .88rem; }
+  .sbj-hero2__pct { font-size: 2.2rem; }
+  .sbj-hero2__ctas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 18px 0 18px; }
+  .sbj-hero2__ctas .sbj-btn { padding: 0 12px; min-height: 50px; font-size: .95rem; }
+  .sbj-hero2__main { grid-column: 1 / -1; }
+  .sbj-hero2__short { display: inline; }
+  .sbj-hero2__long { display: none; }
+  .sbj-hero2__trust { font-size: .8rem; gap: 6px 14px; }
+}
+
 /* Phone bottom bar */
 .sbj-mobilebar { display: none; }
 
@@ -177,15 +220,6 @@ address { font-style: normal; }
 .sbj-crumbs__sep { margin: 0 8px; opacity: .5; }
 
 /* Home cover */
-.sbj-cover { position: relative; min-height: 620px; display: flex; align-items: center; overflow: hidden; background: var(--sbj-deep); }
-.sbj-cover__bg { position: absolute; inset: 0; width: 100%; height: 100% !important; object-fit: cover; }
-.sbj-cover__shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(40,6,9,.92) 0%, rgba(40,6,9,.75) 45%, rgba(40,6,9,.15) 100%); }
-.sbj-cover__text { position: relative; padding-top: 70px; padding-bottom: 70px; }
-.sbj-cover__text h1 { color: #fff; max-width: 640px; }
-.sbj-cover__lead { color: #f1e4cf; font-size: 1.15rem; max-width: 560px; }
-.sbj-cover__lead strong { color: var(--sbj-gold-2); }
-.sbj-cover__rating a { color: var(--sbj-gold-2); text-decoration: none; font-weight: 700; }
-@media (max-width: 767px) { .sbj-cover { min-height: 560px; } .sbj-cover__shade { background: linear-gradient(0deg, rgba(40,6,9,.95) 35%, rgba(40,6,9,.45) 100%); } .sbj-cover { align-items: flex-end; } }
 
 /* Split hero (category pages) */
 .sbj-hero { padding: 20px 0 56px; }
@@ -429,3 +463,9 @@ address { font-style: normal; }
 /* Links inside running text are underlined so they don't rely on colour alone */
 .sbj p a:not(.sbj-btn), .sbj dd a, .sbj-footer__bottom a, .sbj-form__alt a { text-decoration: underline; text-underline-offset: 2px; }
 @media (max-width: 900px) { .sbj-visit__grid--form { grid-template-columns: 1fr; } }
+
+@media (max-width: 600px) {
+  /* The banner already carries the 5% offer, so the phone top bar shows opening hours on one line. */
+  .sbj-topbar__hours { display: inline; font-size: 11.5px; white-space: nowrap; }
+  .sbj-topbar__promo { display: none; }
+}
