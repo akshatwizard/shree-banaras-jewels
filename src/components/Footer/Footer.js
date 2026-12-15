@@ -92,6 +92,9 @@ export default function Footer() {
                           <a href="/wedding-jewellery-varanasi">Wedding Offer</a>
                         </li>
                         <li>
+                          <a href="/#enquiry">Send an Enquiry</a>
+                        </li>
+                        <li>
                           <a href="/sitemap.xml">Sitemap</a>
                         </li>
                       </ul>

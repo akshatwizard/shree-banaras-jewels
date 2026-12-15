@@ -5,6 +5,8 @@ import { CtaButtons, Promises, Reviews, Faq, VisitStore, Breadcrumbs } from "@/c
 
 export const dynamicParams = false;
 
+const TOPIC = {"gold": "Gold jewellery", "diamond": "Diamond jewellery", "gemstone": "Kundan, polki & gemstone", "platinum": "Platinum jewellery", "silver": "Silver, coins & bars"};
+
 export function generateStaticParams() {
   return CATEGORIES.map((c) => ({ category: c.slug }));
 }
@@ -88,7 +90,7 @@ export default async function CategoryPage({ params }) {
 
       <Reviews items={reviewsFor(cat.reviewTags, 3)} title={`Customers on our ${cat.name.toLowerCase()} jewellery`} />
       <Faq items={cat.faqs} />
-      <VisitStore message={`Hello, I would like to visit to see ${cat.name.toLowerCase()} jewellery.`} />
+      <VisitStore topic={TOPIC[cat.slug] || ""} message={`Hello, I would like to visit to see ${cat.name.toLowerCase()} jewellery.`} />
     </div>
   );
 }

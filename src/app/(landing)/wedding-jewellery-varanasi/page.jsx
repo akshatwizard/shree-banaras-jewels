@@ -309,7 +309,7 @@ export default function WeddingLandingPage() {
       </section>
 
       <Reviews items={reviewsFor(["wedding", "making", "gold"], 6)} title="Brides and families on Shree Banaras Jewels" />
-      <VisitStore title="Find us at Swastik City Centre, Sigra" message="Hello, I would like to visit for wedding jewellery." />
+      <VisitStore form={false} title="Find us at Swastik City Centre, Sigra" message="Hello, I would like to visit for wedding jewellery." />
       <Faq items={FAQS} title="Wedding shopping questions" />
 
       <footer className="sbj-lpfoot">

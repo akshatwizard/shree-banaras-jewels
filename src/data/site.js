@@ -15,7 +15,7 @@ export const SITE = {
   phoneE164: PHONE_E164,
   telLink: `tel:${PHONE_E164}`,
   whatsappNumber: "918808888870",
-  email: "mail@shreebanarasjewels.com",
+  email: "digitalsbjbanaras@gmail.com",
 
   address: {
     line1: "Swastik City Centre",

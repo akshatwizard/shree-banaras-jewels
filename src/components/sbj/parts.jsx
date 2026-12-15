@@ -1,5 +1,6 @@
 import { SITE, PROMISES, whatsappLink } from "@/data/site";
 import { REVIEWS } from "@/data/reviews";
+import EnquiryForm from "./EnquiryForm";
 
 export function JsonLd({ data }) {
   return (
@@ -117,44 +118,66 @@ export function Faq({ items, title = "Frequently asked questions" }) {
   );
 }
 
-export function VisitStore({ title = "Visit our showroom in Sigra", message }) {
+export function VisitStore({ title = "Visit our showroom in Sigra", message, form = true, topic = "" }) {
+  const info = (
+    <div className="sbj-visit__info">
+      <p className="sbj-kicker">Come and see it in person</p>
+      <h2>{title}</h2>
+      <dl>
+        <dt>Address</dt>
+        <dd>
+          {SITE.legalName}
+          <br />
+          {SITE.address.full}
+        </dd>
+        <dt>Opening hours</dt>
+        <dd>{SITE.hours}</dd>
+        <dt>Phone &amp; WhatsApp</dt>
+        <dd>
+          <a href={SITE.telLink}>{SITE.phoneDisplay}</a>
+        </dd>
+        <dt>Email</dt>
+        <dd>
+          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        </dd>
+      </dl>
+      <CtaButtons message={message} />
+      <p className="sbj-small">
+        <a className="sbj-link" href={SITE.gmbUrl} target="_blank" rel="noopener">
+          See us on Google Maps · {SITE.googleRating}★ ({SITE.googleReviewCount}+ reviews)
+        </a>
+      </p>
+    </div>
+  );
+  const map = (
+    <div className="sbj-visit__map">
+      <iframe
+        title="Map to Shree Banaras Jewels, Swastik City Centre, Sigra, Varanasi"
+        src={SITE.mapEmbedUrl}
+        loading="lazy"
+        referrerPolicy="no-referrer-when-downgrade"
+        allowFullScreen
+      />
+    </div>
+  );
   return (
     <section className="sbj-section sbj-visit" id="visit">
-      <div className="sbj-wrap sbj-visit__grid">
-        <div className="sbj-visit__info">
-          <p className="sbj-kicker">Come and see it in person</p>
-          <h2>{title}</h2>
-          <dl>
-            <dt>Address</dt>
-            <dd>
-              {SITE.legalName}
-              <br />
-              {SITE.address.full}
-            </dd>
-            <dt>Opening hours</dt>
-            <dd>{SITE.hours}</dd>
-            <dt>Phone &amp; WhatsApp</dt>
-            <dd>
-              <a href={SITE.telLink}>{SITE.phoneDisplay}</a>
-            </dd>
-          </dl>
-          <CtaButtons message={message} />
-          <p className="sbj-small">
-            <a className="sbj-link" href={SITE.gmbUrl} target="_blank" rel="noopener">
-              See us on Google Maps · {SITE.googleRating}★ ({SITE.googleReviewCount}+ reviews)
-            </a>
-          </p>
+      {form ? (
+        <div className="sbj-wrap sbj-visit__grid sbj-visit__grid--form">
+          <div>
+            {info}
+            {map}
+          </div>
+          <div id="enquiry">
+            <EnquiryForm defaultTopic={topic} />
+          </div>
         </div>
-        <div className="sbj-visit__map">
-          <iframe
-            title="Map to Shree Banaras Jewels, Swastik City Centre, Sigra, Varanasi"
-            src={SITE.mapEmbedUrl}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            allowFullScreen
-          />
+      ) : (
+        <div className="sbj-wrap sbj-visit__grid">
+          {info}
+          {map}
         </div>
-      </div>
+      )}
     </section>
   );
 }
