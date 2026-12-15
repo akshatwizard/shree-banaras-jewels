@@ -1,7 +1,9 @@
+import Pic from "@/components/sbj/Pic";
 import { notFound } from "next/navigation";
 import { CATEGORIES, getCategory, subHref, categoryHref } from "@/data/catalog";
 import { reviewsFor } from "@/data/reviews";
-import { CtaButtons, Promises, Reviews, Faq, VisitStore, Breadcrumbs } from "@/components/sbj/parts";
+import { CtaButtons, Promises, Reviews, Faq, VisitStore, Breadcrumbs, PageSchema } from "@/components/sbj/parts";
+import { SITE } from "@/data/site";
 
 export const dynamicParams = false;
 
@@ -19,7 +21,7 @@ export async function generateMetadata({ params }) {
     title: cat.title,
     description: cat.description,
     alternates: { canonical: categoryHref(cat) },
-    openGraph: { title: cat.title, description: cat.description, images: [cat.image] },
+    openGraph: { title: cat.title, description: cat.description, url: categoryHref(cat), images: [{ url: cat.image, alt: cat.imageAlt }] },
   };
 }
 
@@ -30,6 +32,26 @@ export default async function CategoryPage({ params }) {
 
   return (
     <div className="sbj">
+      <PageSchema
+        type="CollectionPage"
+        path={categoryHref(cat)}
+        name={cat.title}
+        description={cat.description}
+        image={cat.image}
+        extra={{
+          mainEntity: {
+            "@type": "ItemList",
+            name: `${cat.name} jewellery by type`,
+            numberOfItems: cat.subs.length,
+            itemListElement: cat.subs.map((s, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              name: s.h1,
+              url: `${SITE.url}${subHref(cat, s)}`,
+            })),
+          },
+        }}
+      />
       <Breadcrumbs
         items={[
           { label: "Home", href: "/" },
@@ -48,7 +70,7 @@ export default async function CategoryPage({ params }) {
             <CtaButtons message={`Hello, I would like to see your ${cat.name.toLowerCase()} collection.`} />
           </div>
           <div className="sbj-hero__img">
-            <img src={cat.image} alt={cat.imageAlt} width="1080" height="1350" />
+            <Pic src={cat.image} alt={cat.imageAlt} width="1080" height="1350" sizes="(max-width: 900px) 100vw, 45vw" priority />
           </div>
         </div>
       </section>
@@ -63,7 +85,7 @@ export default async function CategoryPage({ params }) {
             {cat.subs.map((s) => (
               <a className="sbj-tile" href={subHref(cat, s)} key={s.slug}>
                 <span className="sbj-tile__img">
-                  <img src={s.image} alt="" loading="lazy" width="400" height="500" />
+                  <Pic src={s.image} alt="" loading="lazy" width="400" height="500" sizes="(max-width: 600px) 50vw, 240px" />
                 </span>
                 <span className="sbj-tile__name">{s.h1}</span>
                 <span className="sbj-tile__more">View →</span>

@@ -1,6 +1,10 @@
 import Script from "next/script";
-import { JsonLd, storeSchema } from "@/components/sbj/parts";
+import "./globals.css";
+import { serif, sans } from "./fonts";
+import { JsonLd, siteGraph } from "@/components/sbj/parts";
 import { SITE } from "@/data/site";
+
+const GTM_ID = "GTM-MXH9MJVS";
 
 export const metadata = {
   metadataBase: new URL(SITE.url),
@@ -10,93 +14,53 @@ export const metadata = {
   },
   description:
     "Trusted Banaras jeweller since 1965. Only 5% making charges on 22K & 18K gold and diamond jewellery at Swastik City Centre, Sigra, Varanasi.",
+  applicationName: SITE.name,
+  authors: [{ name: SITE.legalName }],
+  creator: SITE.legalName,
+  publisher: SITE.legalName,
+  formatDetection: { telephone: true, address: true, email: true },
+  robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   openGraph: {
     type: "website",
     siteName: SITE.name,
     locale: "en_IN",
-    images: ["/media/sbj/og-shree-banaras-jewels.jpg"],
+    images: [{ url: "/media/sbj/og-shree-banaras-jewels.jpg", width: 1200, height: 630, alt: "Shree Banaras Jewels showroom, Sigra, Varanasi" }],
   },
+  twitter: { card: "summary_large_image" },
+  other: {
+    "geo.region": "IN-UP",
+    "geo.placename": "Varanasi",
+    "geo.position": `${SITE.geo.lat};${SITE.geo.lng}`,
+    ICBM: `${SITE.geo.lat}, ${SITE.geo.lng}`,
+  },
+};
+
+export const viewport = {
+  themeColor: "#3d0b0f",
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en-IN">
-      <head>
-        <link rel="shortcut icon" href="/media/fav.png" type="image/x-icon" />
-        <link rel="stylesheet" href="/libs/bootstrap/css/bootstrap.min.css" />
-        <link rel="stylesheet" href="/libs/feather-font/css/iconfont.css" />
-        <link rel="stylesheet" href="/libs/icomoon-font/css/icomoon.css" />
-        <link rel="stylesheet" href="/libs/font-awesome/css/font-awesome.css" />
-        <link rel="stylesheet" href="/libs/wpbingofont/css/wpbingofont.css" />
-        <link rel="stylesheet" href="/libs/elegant-icons/css/elegant.css" />
-        <link rel="stylesheet" href="/libs/slick/css/slick.css" />
-        <link rel="stylesheet" href="/libs/slick/css/slick-theme.css" />
-        <link rel="stylesheet" href="/libs/mmenu/css/mmenu.min.css" />
-        <link rel="stylesheet" href="/assets/css/app.css" />
-        <link rel="stylesheet" href="/assets/css/responsive.css" />
-        <link rel="stylesheet" href="/assets/css/sbj.css" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Lato:wght@100;300;400;700;900&display=swap"
-          rel="stylesheet"
-        />
-        <link
-          rel="stylesheet"
-          href="https://cdn.hugeicons.com/font/hgi-stroke-rounded.css"
-        />
-      </head>
-      <body className="home">
-        <div
-          id="page"
-          className="hfeed page-wrapper"
-          style={{ overflow: "hidden" }}
-        >
-          {children}
-        </div>
-
-        <JsonLd data={storeSchema()} />
-
-        <Script
-          src="/libs/popper/js/popper.min.js"
-          strategy="beforeInteractive"
-        />
-        <Script
-          src="/libs/jquery/js/jquery.min.js"
-          strategy="beforeInteractive"
-        />
-        <Script
-          src="/libs/bootstrap/js/bootstrap.min.js"
-          strategy="beforeInteractive"
-        />
-        <Script
-          src="/libs/slick/js/slick.min.js"
-          strategy="beforeInteractive"
-        />
-        <Script
-          src="/libs/mmenu/js/jquery.mmenu.all.min.js"
-          strategy="beforeInteractive"
-        />
-        <Script src="/libs/slider/js/tmpl.js" strategy="beforeInteractive" />
-        <Script
-          src="/libs/slider/js/jquery.dependClass-0.1.js"
-          strategy="beforeInteractive"
-        />
-        <Script
-          src="/libs/slider/js/draggable-0.1.js"
-          strategy="beforeInteractive"
-        />
-        <Script
-          src="/libs/slider/js/jquery.slider.js"
-          strategy="beforeInteractive"
-        />
-        <Script
-          src="/libs/elevatezoom/js/jquery.elevatezoom.js"
-          strategy="beforeInteractive"
-        />
-        <Script src="/assets/js/app.js" strategy="lazyOnload" />
+    <html lang="en-IN" className={`${serif.variable} ${sans.variable}`}>
+      <body>
+        {/* Google Tag Manager (noscript) */}
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          />
+        </noscript>
+        {children}
+        <JsonLd data={siteGraph()} />
+        {/* Google Tag Manager: loads after the page is interactive so it never delays rendering */}
+        <Script id="gtm" strategy="afterInteractive">
+          {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');`}
+        </Script>
       </body>
     </html>
   );

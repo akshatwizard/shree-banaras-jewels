@@ -1,13 +1,15 @@
+import Pic from "@/components/sbj/Pic";
 import { SITE, whatsappLink } from "@/data/site";
 import { CATEGORIES, categoryHref, subHref } from "@/data/catalog";
 import { REVIEWS } from "@/data/reviews";
-import { CtaButtons, Promises, Reviews, Faq, VisitStore } from "@/components/sbj/parts";
+import { CtaButtons, Promises, Reviews, Faq, VisitStore, PageSchema } from "@/components/sbj/parts";
 
 export const metadata = {
-  title: { absolute: "Shree Banaras Jewels, Sigra, Varanasi | Gold & Diamond Jewellery Since 1965" },
+  title: { absolute: "Shree Banaras Jewels, Varanasi | Gold & Diamond Jewellery Since 1965" },
   description:
     "Trusted Banaras jeweller since 1965 at Swastik City Centre, Sigra, Varanasi. Only 5% making charges on 22K & 18K gold and diamond jewellery. HUID gold, IGI diamonds, 100% old gold exchange.",
   alternates: { canonical: "/" },
+  openGraph: { url: "/", title: "Shree Banaras Jewels, Sigra, Varanasi | Since 1965" },
 };
 
 const CATEGORY_CARDS = [
@@ -70,15 +72,22 @@ export default function Home() {
   const byslug = Object.fromEntries(CATEGORIES.map((c) => [c.slug, c]));
   return (
     <div className="sbj">
+      <PageSchema
+        path="/"
+        crumbs={false}
+        name="Shree Banaras Jewels, Varanasi | Gold & Diamond Jewellery Since 1965"
+        description={metadata.description}
+        image="/media/sbj/showroom-bridal-wall.webp"
+      />
       {/* Hero */}
       <section className="sbj-cover">
-        <img
+        <Pic
           className="sbj-cover__bg"
           src="/media/sbj/showroom-bridal-wall.webp"
           alt="Necklace display wall under the Shree Banaras Jewels sign in the Sigra showroom"
           width="1920"
           height="1280"
-        />
+        sizes="100vw" quality={65} priority />
         <div className="sbj-cover__shade" />
         <div className="sbj-wrap sbj-cover__text">
           <p className="sbj-kicker sbj-kicker--light">Trusted Banaras Jeweller · Since {SITE.since}</p>
@@ -110,7 +119,7 @@ export default function Home() {
               const cat = byslug[c.slug];
               return (
                 <a className="sbj-cat" href={categoryHref(cat)} key={c.slug}>
-                  <img src={c.img} alt="" loading="lazy" width="600" height="750" />
+                  <Pic src={c.img} alt="" loading="lazy" width="600" height="750" sizes="(max-width: 520px) 100vw, (max-width: 900px) 50vw, 400px" />
                   <span className="sbj-cat__label">
                     <strong>{cat.name}</strong>
                     <span>{c.line}</span>
@@ -137,13 +146,13 @@ export default function Home() {
       <section className="sbj-section sbj-feature">
         <div className="sbj-wrap sbj-feature__grid">
           <a href="/wedding-jewellery-varanasi" className="sbj-feature__img">
-            <img
+            <Pic
               src="/media/sbj/poster-wedding-season.webp"
               alt="Wedding season poster: Ready for your special day? Temple necklace, jhumkas and bangles"
               loading="lazy"
               width="1122"
               height="1184"
-            />
+            sizes="(max-width: 900px) 100vw, 500px" />
           </a>
           <div className="sbj-feature__text">
             <p className="sbj-kicker sbj-kicker--light">Wedding season is here</p>
@@ -195,8 +204,8 @@ export default function Home() {
             </a>
           </div>
           <div className="sbj-duo">
-            <img src="/media/sbj/showroom-necklace-wall.webp" alt="Shree Banaras Jewels logo wall with necklaces" loading="lazy" width="700" height="1133" />
-            <img src="/media/sbj/showroom-cabinet-mixed.webp" alt="Glass cabinet of gold, silver and gemstone necklaces" loading="lazy" width="700" height="1038" />
+            <Pic src="/media/sbj/showroom-necklace-wall.webp" alt="Shree Banaras Jewels logo wall with necklaces" loading="lazy" width="700" height="1133" sizes="(max-width: 900px) 50vw, 300px" />
+            <Pic src="/media/sbj/showroom-cabinet-mixed.webp" alt="Glass cabinet of gold, silver and gemstone necklaces" loading="lazy" width="700" height="1038" sizes="(max-width: 900px) 50vw, 300px" />
           </div>
         </div>
       </section>
@@ -211,7 +220,7 @@ export default function Home() {
           </div>
           <div className="sbj-gallery">
             {GALLERY.map((g) => (
-              <img key={g.src} src={g.src} alt={g.alt} loading="lazy" width="540" height="675" />
+              <Pic key={g.src} src={g.src} alt={g.alt} loading="lazy" width="540" height="675" sizes="(max-width: 900px) 50vw, 300px" />
             ))}
           </div>
           <p className="sbj-center">

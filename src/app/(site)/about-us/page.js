@@ -1,5 +1,6 @@
+import Pic from "@/components/sbj/Pic";
 import { SITE } from "@/data/site";
-import { CtaButtons, Promises, Reviews, VisitStore, Breadcrumbs } from "@/components/sbj/parts";
+import { CtaButtons, Promises, Reviews, VisitStore, Breadcrumbs, PageSchema } from "@/components/sbj/parts";
 import { REVIEWS } from "@/data/reviews";
 
 export const metadata = {
@@ -7,11 +8,19 @@ export const metadata = {
   description:
     "Shree Banaras Jewels has been a trusted jeweller in Varanasi since 1965. Visit our showroom at Swastik City Centre, Rathyatra–Sigra Road.",
   alternates: { canonical: "/about-us" },
+  openGraph: { url: "/about-us", images: ["/media/sbj/showroom-necklace-wall.webp"] },
 };
 
 export default function AboutPage() {
   return (
     <div className="sbj">
+      <PageSchema
+        type="AboutPage"
+        path="/about-us"
+        name={metadata.title}
+        description={metadata.description}
+        image="/media/sbj/showroom-necklace-wall.webp"
+      />
       <Breadcrumbs
         items={[
           { label: "Home", href: "/" },
@@ -36,12 +45,12 @@ export default function AboutPage() {
             <CtaButtons />
           </div>
           <div className="sbj-hero__img">
-            <img
+            <Pic
               src="/media/sbj/showroom-necklace-wall.webp"
               alt="The Shree Banaras Jewels logo wall with necklaces on display"
               width="1400"
               height="2267"
-            />
+            sizes="(max-width: 900px) 100vw, 45vw" priority />
           </div>
         </div>
       </section>
@@ -56,14 +65,14 @@ export default function AboutPage() {
             counters and a dedicated silver section make it easy to compare pieces side by side. Our team is happy to
             explain hallmarks, certificates and how your bill is calculated.
           </p>
-          <img
+          <Pic
             className="sbj-rounded"
             src="/media/sbj/showroom-interior-wide.webp"
             alt="Counters and seating inside the Shree Banaras Jewels showroom"
             loading="lazy"
             width="1920"
             height="1280"
-          />
+          sizes="(max-width: 1240px) 100vw, 1200px" />
           <h2>Beyond the showroom</h2>
           <p>
             Shree Banaras Jewels has showcased its fine jewellery and bridal collections at luxury events in Varanasi,

@@ -1,7 +1,8 @@
+import Pic from "@/components/sbj/Pic";
 import { notFound } from "next/navigation";
 import { CATEGORIES, getSub, subHref, categoryHref } from "@/data/catalog";
 import { reviewsFor } from "@/data/reviews";
-import { CtaButtons, Promises, Reviews, Faq, VisitStore, Breadcrumbs } from "@/components/sbj/parts";
+import { CtaButtons, Promises, Reviews, Faq, VisitStore, Breadcrumbs, PageSchema } from "@/components/sbj/parts";
 
 export const dynamicParams = false;
 
@@ -20,7 +21,7 @@ export async function generateMetadata({ params }) {
     title: s.title,
     description: s.description,
     alternates: { canonical: subHref(cat, s) },
-    openGraph: { title: s.title, description: s.description, images: [s.image] },
+    openGraph: { title: s.title, description: s.description, url: subHref(cat, s), images: [{ url: s.image, alt: s.imageAlt }] },
   };
 }
 
@@ -36,6 +37,14 @@ export default async function SubCategoryPage({ params }) {
 
   return (
     <div className="sbj">
+      <PageSchema
+        type="CollectionPage"
+        path={subHref(cat, s)}
+        name={s.title}
+        description={s.description}
+        image={s.image}
+        extra={{ isPartOf: [{ "@id": "https://www.shreebanarasjewels.com/#website" }, { "@id": `https://www.shreebanarasjewels.com${categoryHref(cat)}#webpage` }] }}
+      />
       <Breadcrumbs
         items={[
           { label: "Home", href: "/" },
@@ -55,7 +64,7 @@ export default async function SubCategoryPage({ params }) {
             <CtaButtons message={`Hello, I would like to see ${label} at your showroom.`} />
           </div>
           <div className="sbj-hero__img">
-            <img src={s.image} alt={s.imageAlt} width="1080" height="1350" />
+            <Pic src={s.image} alt={s.imageAlt} width="1080" height="1350" sizes="(max-width: 900px) 100vw, 45vw" priority />
           </div>
         </div>
       </section>

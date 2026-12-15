@@ -1,6 +1,7 @@
+import Pic from "@/components/sbj/Pic";
 import { SITE, whatsappLink } from "@/data/site";
 import { reviewsFor } from "@/data/reviews";
-import { Reviews, Faq, VisitStore, JsonLd } from "@/components/sbj/parts";
+import { Reviews, Faq, VisitStore, PageSchema } from "@/components/sbj/parts";
 import VisitForm from "@/components/sbj/VisitForm";
 
 const PATH = "/wedding-jewellery-varanasi";
@@ -15,7 +16,8 @@ export const metadata = {
   openGraph: {
     title: "Ready for your special day? | Shree Banaras Jewels",
     description: DESCRIPTION,
-    images: ["/media/sbj/poster-wedding-season.webp"],
+    url: PATH,
+    images: [{ url: "/media/sbj/banner-wedding-hero.webp", alt: "Gold temple necklace, jhumkas and bangles from the wedding collection" }],
   },
 };
 
@@ -105,21 +107,12 @@ const FAQS = [
 ];
 
 export default function WeddingLandingPage() {
-  const offerSchema = {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    name: TITLE,
-    url: `${SITE.url}${PATH}`,
-    description: DESCRIPTION,
-    about: { "@id": `${SITE.url}/#store` },
-  };
-
   return (
     <div className="sbj sbj-lp">
       <header className="sbj-lpbar">
         <div className="sbj-wrap sbj-lpbar__inner">
           <a href="/" className="sbj-lpbar__logo" aria-label="Shree Banaras Jewels main website">
-            <img src="/media/logo.png" alt="Shree Banaras Jewels" width="400" height="79" />
+            <img src="/media/sbj/logo.webp" alt="Shree Banaras Jewels" width="360" height="73" />
           </a>
           <nav className="sbj-lpbar__links" aria-label="Contact">
             <a href={SITE.telLink} className="sbj-lpbar__phone">
@@ -134,13 +127,13 @@ export default function WeddingLandingPage() {
 
       {/* Banner: headline + booking form over the wedding poster art */}
       <section className="sbj-lpb" id="book">
-        <img
+        <Pic
           className="sbj-lpb__bg"
           src="/media/sbj/banner-wedding-hero.webp"
           alt="Gold temple necklace, jhumkas and bangles on maroon velvet from the Shree Banaras Jewels wedding collection"
           width="2100"
           height="1184"
-        />
+        sizes="100vw" quality={65} priority />
         <div className="sbj-lpb__shade" />
         <div className="sbj-wrap sbj-lpb__grid">
           <div className="sbj-lpb__text">
@@ -181,14 +174,14 @@ export default function WeddingLandingPage() {
       <section className="sbj-section sbj-lp__offer">
         <div className="sbj-wrap sbj-two sbj-two--center">
           <div>
-            <img
+            <Pic
               className="sbj-rounded"
               src="/media/sbj/banner-aap-humare-khaas-hai.webp"
               alt="Bride in a kundan necklace and bangles: Aap Humare Khaas Hai, exclusive 5% making charges"
               loading="lazy"
               width="1536"
               height="1024"
-            />
+            sizes="(max-width: 900px) 100vw, 600px" />
           </div>
           <div className="sbj-prose">
             <p className="sbj-kicker">Aap humare khaas hai</p>
@@ -251,11 +244,11 @@ export default function WeddingLandingPage() {
           </div>
           <div className="sbj-gallery sbj-gallery--4">
             {GALLERY.map((g) => (
-              <img key={g.src} src={g.src} alt={g.alt} loading="lazy" width="540" height="675" />
+              <Pic key={g.src} src={g.src} alt={g.alt} loading="lazy" width="540" height="675" sizes="(max-width: 900px) 50vw, 300px" />
             ))}
           </div>
           <div className="sbj-store-strip">
-            <img src="/media/sbj/showroom-interior-wide.webp" alt="Inside the Shree Banaras Jewels showroom with display counters and seating" loading="lazy" width="1920" height="1280" />
+            <Pic src="/media/sbj/showroom-interior-wide.webp" alt="Inside the Shree Banaras Jewels showroom with display counters and seating" loading="lazy" width="1920" height="1280" sizes="(max-width: 1240px) 100vw, 1200px" />
           </div>
         </div>
       </section>
@@ -315,7 +308,7 @@ export default function WeddingLandingPage() {
       <footer className="sbj-lpfoot">
         <div className="sbj-wrap sbj-lpfoot__inner">
           <a href="/" aria-label="Shree Banaras Jewels main website">
-            <img src="/media/logo.png" alt="Shree Banaras Jewels" width="400" height="79" />
+            <img src="/media/sbj/logo.webp" alt="Shree Banaras Jewels" width="360" height="73" />
           </a>
           <p>
             {SITE.legalName} · {SITE.address.full} · {SITE.hours}
@@ -340,7 +333,7 @@ export default function WeddingLandingPage() {
         </a>
         <a href="#book">📅 Book visit</a>
       </nav>
-      <JsonLd data={offerSchema} />
+      <PageSchema path={PATH} crumbs={false} name={TITLE} description={DESCRIPTION} image="/media/sbj/banner-wedding-hero.webp" />
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import { SITE, PROMISES, whatsappLink } from "@/data/site";
 import { REVIEWS } from "@/data/reviews";
 import EnquiryForm from "./EnquiryForm";
+import { CATEGORIES } from "@/data/catalog";
 
 export function JsonLd({ data }) {
   return (
@@ -40,7 +41,7 @@ export function Promises({ dark = false }) {
           <div className="sbj-promise" key={p.title}>
             <span className="sbj-promise__icon" aria-hidden="true">{p.icon}</span>
             <div>
-              <h3>{p.title}</h3>
+              <p className="sbj-promise__title">{p.title}</p>
               <p>{p.text}</p>
             </div>
           </div>
@@ -183,9 +184,11 @@ export function VisitStore({ title = "Visit our showroom in Sigra", message, for
 }
 
 export function Breadcrumbs({ items }) {
+  const last = items[items.length - 1].href;
   const schema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
+    "@id": `${SITE.url}${last === "/" ? "/" : last}#breadcrumb`,
     itemListElement: items.map((it, i) => ({
       "@type": "ListItem",
       position: i + 1,
@@ -206,31 +209,95 @@ export function Breadcrumbs({ items }) {
   );
 }
 
-export function storeSchema() {
+// Site-wide graph: the store (also the organisation behind the site) and the website.
+export function siteGraph() {
+  const store = `${SITE.url}/#store`;
   return {
     "@context": "https://schema.org",
-    "@type": "JewelryStore",
-    "@id": `${SITE.url}/#store`,
-    name: SITE.name,
-    legalName: SITE.legalName,
-    url: SITE.url,
-    image: `${SITE.url}/media/sbj/og-shree-banaras-jewels.jpg`,
-    logo: `${SITE.url}/media/logo.png`,
-    telephone: SITE.phoneE164,
-    email: SITE.email,
-    foundingDate: String(SITE.since),
-    priceRange: "₹₹",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: `${SITE.address.line1}, ${SITE.address.line2}`,
-      addressLocality: SITE.address.city,
-      addressRegion: SITE.address.region,
-      postalCode: SITE.address.postalCode,
-      addressCountry: SITE.address.country,
-    },
-    geo: { "@type": "GeoCoordinates", latitude: SITE.geo.lat, longitude: SITE.geo.lng },
-    openingHours: SITE.hoursSchema,
-    hasMap: SITE.gmbUrl,
-    sameAs: [SITE.gmbUrl, SITE.social.facebook, SITE.social.instagram, SITE.social.youtube],
+    "@graph": [
+      {
+        "@type": "JewelryStore",
+        "@id": store,
+        name: SITE.name,
+        legalName: SITE.legalName,
+        alternateName: "श्री बनारस ज्वेल्स",
+        slogan: SITE.tagline,
+        description:
+          "Jeweller in Varanasi since 1965: 22K and 18K HUID hallmarked gold, IGI certified diamond, kundan, polki, gemstone, platinum and silver jewellery with only 5% making charges on gold and diamond jewellery.",
+        url: SITE.url,
+        image: [`${SITE.url}/media/sbj/og-shree-banaras-jewels.jpg`, `${SITE.url}/media/sbj/showroom-interior-wide.webp`],
+        logo: { "@type": "ImageObject", url: `${SITE.url}/media/sbj/logo.webp`, width: 480, height: 97 },
+        telephone: SITE.phoneE164,
+        email: SITE.email,
+        foundingDate: String(SITE.since),
+        priceRange: "₹₹",
+        currenciesAccepted: "INR",
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: `${SITE.address.line1}, ${SITE.address.line2}`,
+          addressLocality: SITE.address.city,
+          addressRegion: SITE.address.region,
+          postalCode: SITE.address.postalCode,
+          addressCountry: SITE.address.country,
+        },
+        geo: { "@type": "GeoCoordinates", latitude: SITE.geo.lat, longitude: SITE.geo.lng },
+        openingHoursSpecification: [
+          {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+            opens: "11:00",
+            closes: "20:00",
+          },
+        ],
+        areaServed: [{ "@type": "City", name: "Varanasi" }, { "@type": "Country", name: "India" }],
+        hasMap: SITE.gmbUrl,
+        contactPoint: {
+          "@type": "ContactPoint",
+          telephone: SITE.phoneE164,
+          email: SITE.email,
+          contactType: "customer service",
+          areaServed: "IN",
+          availableLanguage: ["en", "hi"],
+        },
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Jewellery collections",
+          itemListElement: CATEGORIES.map((c) => ({
+            "@type": "OfferCatalog",
+            name: `${c.name} jewellery`,
+            url: `${SITE.url}/category/${c.slug}`,
+          })),
+        },
+        sameAs: [SITE.gmbUrl, SITE.social.facebook, SITE.social.instagram, SITE.social.youtube, SITE.social.pinterest],
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE.url}/#website`,
+        url: SITE.url,
+        name: SITE.name,
+        inLanguage: "en-IN",
+        publisher: { "@id": store },
+      },
+    ],
   };
+}
+
+// One node per page, linked to the website, the store and the page's breadcrumb.
+export function PageSchema({ type = "WebPage", path, name, description, image, crumbs = true, extra = {} }) {
+  const url = `${SITE.url}${path === "/" ? "/" : path}`;
+  const data = {
+    "@context": "https://schema.org",
+    "@type": type,
+    "@id": `${url}#webpage`,
+    url,
+    name,
+    description,
+    inLanguage: "en-IN",
+    isPartOf: { "@id": `${SITE.url}/#website` },
+    about: { "@id": `${SITE.url}/#store` },
+    ...(image ? { primaryImageOfPage: { "@type": "ImageObject", url: `${SITE.url}${image}` } } : {}),
+    ...(crumbs ? { breadcrumb: { "@id": `${url}#breadcrumb` } } : {}),
+    ...extra,
+  };
+  return <JsonLd data={data} />;
 }

@@ -30,6 +30,12 @@ export function useFormSender(type) {
       });
       const out = await res.json().catch(() => ({}));
       if (res.ok && out.ok) {
+        // For Google Tag Manager: use the "generate_lead" event as a conversion trigger.
+        (window.dataLayer = window.dataLayer || []).push({
+          event: "generate_lead",
+          form_type: type,
+          form_page: window.location.pathname,
+        });
         setVisitorEmailed(Boolean(out.visitorEmailed));
         setStatus("done");
         return true;
